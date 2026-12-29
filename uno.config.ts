@@ -32,9 +32,8 @@ export default defineConfig({
   },
   shortcuts: {
     // 全站唯一的横向留白规则：栅格外边距
-    'page-x': 'px-s4 md:px-s6 lg:px-s7',
-    // 大写字距标签，冷技术感的主要来源
-    'eyebrow': 'font-mono text-label uppercase tracking-[var(--tracking-label)] text-mute',
+    'page-x': 'px-[var(--gutter)]',
+    'eyebrow': 'text-label text-mute',
     // border-* 只设宽度；没有 preflight 时 border-style 默认 none，线会隐形，
     // 所以这里显式给 solid。
     'hairline-t': 'border-t border-t-solid border-t-hairline',

@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import PageHeading from '@/components/PageHeading.vue'
 import HandoutRow from '@/components/HandoutRow.vue'
 import { useLocalized } from '@/composables/useLocalized'
+import { profile } from '@/content/profile'
 import { handouts, teachingContact } from '@/content/teaching'
 
 const { t, locale } = useI18n()
@@ -14,12 +15,18 @@ const cnOnly = computed(() => locale.value !== 'zh')
 </script>
 
 <template>
-  <PageHeading
-    :eyebrow="t('teaching.eyebrow')"
-    :title="t('teaching.title')"
-    :lead="t('teaching.lead')"
-  />
-
+  <PageHeading :title="t('teaching.title')" :lead="t('teaching.lead')">
+    <svg viewBox="0 0 300 300" aria-hidden="true">
+      <g transform="rotate(-8 150 150)">
+        <path d="M0 50L150 130V170L0 90Z" fill="var(--text)" />
+        <path d="M150 130L300 145V185L150 170Z" fill="var(--accent)" />
+        <path d="M150 130L0 210V250L150 170Z" fill="var(--aubergine)" />
+      </g>
+    </svg>
+    <template #links>
+      <a class="action practice" href="/pgre/">{{ t('teaching.practice') }} <span aria-hidden="true">↗</span></a>
+    </template>
+  </PageHeading>
   <p v-if="cnOnly" class="page-x notice">{{ t('teaching.cnOnly') }}</p>
 
   <p v-if="handouts.length === 0" class="page-x empty">{{ t('teaching.empty') }}</p>
@@ -28,7 +35,8 @@ const cnOnly = computed(() => locale.value !== 'zh')
   </ul>
 
   <section class="page-x contact">
-    <p class="eyebrow">{{ t('teaching.contactLabel') }}</p>
+    <h2>{{ t('teaching.contactLabel') }}</h2>
+    <p class="note">{{ l(profile.teaching) }}</p>
     <p class="note">{{ l(teachingContact.note) }}</p>
     <ul v-if="teachingContact.channels.length" class="channels">
       <li v-for="c in teachingContact.channels" :key="c.value">
@@ -51,22 +59,16 @@ const cnOnly = computed(() => locale.value !== 'zh')
   padding-block: var(--s-6);
   color: var(--text-mute);
 }
-.contact {
-  margin-top: var(--s-6);
-  padding-top: var(--s-4);
-  /* page-x 的内边距计入 max-width（border-box），要留出两侧的量 */
-  max-width: 46rem;
-}
-.contact > .eyebrow {
-  padding-bottom: var(--s-2);
-  border-bottom: 1px solid var(--hairline);
-}
+svg { transform: scaleY(.34); }
+.practice { margin-top: .75em; width: fit-content; }
+.practice:hover { text-decoration: underline; text-underline-offset: .3em; }
+.contact { padding-block: var(--s-5); }
+.contact h2 { font-size: var(--step-1); }
+.channels { max-width: var(--measure-cjk); }
 .note {
   margin-block: var(--s-3);
   color: var(--text-mute);
 }
-/* 标识符表：左边说明这是什么，右边是给人复制的那串字符。
-   和首页的研究兴趣同一套行间发丝线。 */
 .channels li {
   display: flex;
   align-items: baseline;
@@ -84,7 +86,7 @@ const cnOnly = computed(() => locale.value !== 'zh')
 }
 .channel-value {
   font-family: var(--font-mono);
-  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
   user-select: all;
 }
 a.channel-value:hover {

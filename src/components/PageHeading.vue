@@ -1,26 +1,19 @@
 <script setup lang="ts">
-defineProps<{ eyebrow: string; title: string; lead?: string }>()
+defineProps<{ title: string; lead: string }>()
 </script>
 
 <template>
-  <header class="page-x pt-s7 pb-s5 hairline-b">
-    <p class="eyebrow">{{ eyebrow }}</p>
-    <!-- working mode 的锚点：本页最大最重的元素，但有界，不吞掉视口 -->
-    <h1 class="title">{{ title }}</h1>
-    <p v-if="lead" class="lead">{{ lead }}</p>
+  <header>
+    <div class="page-x copy">
+      <h1 class="section-title">{{ title }}</h1>
+      <p>{{ lead }}</p>
+      <slot name="links" />
+    </div>
+    <div class="plate"><slot /></div>
   </header>
 </template>
 
 <style scoped>
-.title {
-  margin-top: var(--s-3);
-  font-size: var(--step-2);
-  font-weight: 500;
-  line-height: var(--leading-tight);
-}
-.lead {
-  margin-top: var(--s-3);
-  max-width: var(--measure-cjk);
-  color: var(--text-mute);
-}
+.copy { padding-block: 1rem clamp(24px, 2.5vw, 52px); }
+p { margin-top: .9em; max-width: 48em; font-size: clamp(16px, 1.2vw, 21px); text-wrap: pretty; }
 </style>

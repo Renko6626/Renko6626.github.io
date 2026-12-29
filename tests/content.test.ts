@@ -9,6 +9,7 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import { profile } from '../src/content/profile'
+import { projects } from '../src/content/projects'
 import { notes } from '../src/content/notes'
 import { papers } from '../src/content/papers'
 import { handouts, teachingContact } from '../src/content/teaching'
@@ -20,6 +21,7 @@ const PUBLIC = resolve(import.meta.dirname, '../public')
 function localizedFields(): Array<[string, Localized]> {
   const out: Array<[string, Localized]> = [
     ['profile.affiliation', profile.affiliation],
+    ['profile.intro', profile.intro],
     ['profile.teaching', profile.teaching],
     ['teachingContact.note', teachingContact.note],
     ...teachingContact.channels.map(
@@ -28,6 +30,9 @@ function localizedFields(): Array<[string, Localized]> {
   ]
   profile.bio.forEach((v, i) => out.push([`profile.bio[${i}]`, v]))
   profile.interests.forEach((v, i) => out.push([`profile.interests[${i}]`, v]))
+  for (const project of projects) {
+    out.push([`projects[${project.name}].description`, project.description])
+  }
   for (const note of notes) {
     out.push([`notes[${note.id}].title`, note.title])
     out.push([`notes[${note.id}].summary`, note.summary])
@@ -118,7 +123,7 @@ describe('id 唯一', () => {
 
 describe('外链', () => {
   it('全部是 https 绝对地址', () => {
-    for (const link of profile.links) {
+    for (const link of [...profile.links, ...projects.flatMap(project => project.links)]) {
       expect(link.href).toMatch(/^https:\/\//)
     }
   })

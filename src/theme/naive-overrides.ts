@@ -13,8 +13,8 @@ const TOKEN = {
   raise: '#0c0c0d',
   hairline: '#2a2a2c',
   line: '#45454a',
-  mute: '#8a8a90',
-  text: '#eceef2',
+  mute: '#ababaa',
+  text: '#f5f1e4',
 } as const
 
 const FONT_BODY =
@@ -40,10 +40,8 @@ export const naiveOverrides: GlobalThemeOverrides = {
     fontFamily: FONT_BODY,
     fontFamilyMono: FONT_MONO,
     fontSize: '1rem',
-    // 主色不用红 —— accent 只留给图中那一个点。
-    // 交互态靠亮度与边框区分，不靠彩色。
     primaryColor: TOKEN.text,
-    primaryColorHover: '#ffffff',
+    primaryColorHover: TOKEN.text,
     primaryColorPressed: TOKEN.mute,
     primaryColorSuppl: TOKEN.text,
     boxShadow1: 'none',

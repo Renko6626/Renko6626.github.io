@@ -44,9 +44,10 @@ export interface ExternalLink {
 export interface Profile {
   name: string
   affiliation: Localized
-  /** 简介段落 */
+  intro: Localized
+  /** 研究页简介 */
   bio: Localized[]
-  /** 首页上指向教学板块的一句话。学生从首页进来要能一眼看到讲义在哪。 */
+  /** 教学简介。 */
   teaching: Localized
   interests: Localized[]
   links: ExternalLink[]

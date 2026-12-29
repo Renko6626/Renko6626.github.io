@@ -10,12 +10,12 @@
   --bg-raise:  #0c0c0d;
   --hairline:  #2a2a2c;
   --line:      #45454a;
-  --text-mute: #8a8a90;
-  --text:      #eceef2;
-  /* 全站唯一的信号色。只落在一个点上：图中的局域算符插入点。
-     不做发光、不做渐变、不铺在交互元件上。 */
-  --accent:    #ff2d55;
-
+  --text-mute: #ababaa;
+  --text:      #f5f1e4;
+  --aubergine: #602b56;
+  --accent:    #d89836;
+  --gutter: clamp(20px, 5.7vw, 160px);
+  --font-display: 'IBM Plex Sans', 'IBM Plex Sans SC', sans-serif;
   /* 字：IBM Plex 一个超家族覆盖拉丁 / CJK / 数据，
      字骨与字重天然匹配，不需要把两个无关字体硬凑在一起。 */
   --font-body: 'IBM Plex Sans', 'IBM Plex Sans SC', system-ui, sans-serif;
@@ -78,17 +78,46 @@ a {
   color: var(--bg);
 }
 
-/* 唯一一处语义动效：首屏一次性揭示。没有环境循环动画。 */
-@media (prefers-reduced-motion: no-preference) {
-  .reveal {
-    animation: reveal 520ms linear both;
-  }
-  .reveal-1 { animation-delay: 60ms; }
-  .reveal-2 { animation-delay: 140ms; }
-  .reveal-3 { animation-delay: 220ms; }
+button {
+  cursor: pointer;
+  background: none;
+  color: inherit;
+  border: none;
+  font: inherit;
+  padding: 0;
 }
+html:has(dialog[open]) { overflow: hidden; }
 
-@keyframes reveal {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: none; }
+.plate {
+  height: clamp(100px, 12vw, 240px);
+  overflow: clip;
+  display: grid;
+  place-items: center;
+  grid-template: 100% / 100%;
+}
+.plate svg { display: block; width: 100%; }
+.print-caption, .action {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.print-caption {
+  justify-content: flex-end;
+  margin-top: 4px;
+  gap: 0 1.1em;
+  color: var(--text-mute);
+  font-size: clamp(13px, 1vw, 18px);
+}
+.formula { font: 1.22em 'Times New Roman', serif; color: var(--text); }
+.action { color: var(--accent); gap: 8px; min-height: 44px; }
+.action:hover { color: var(--text); }
+.action[aria-disabled=true] { cursor: wait; color: var(--text-mute); }
+
+.section-title {
+  font: 700 clamp(26px, 2.15vw, 40px)/1.25 var(--font-display);
+  letter-spacing: -.025em;
+}
+@media (max-width: 800px) {
+  .print-caption { gap: 0 12px; margin-top: 0; }
+  .print-caption .action { white-space: nowrap; flex-wrap: nowrap; }
 }

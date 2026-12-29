@@ -25,13 +25,13 @@ SRC_SANS = NM / "plex-sans" / "fonts" / "complete" / "woff2"
 SRC_MONO = NM / "plex-mono" / "fonts" / "complete" / "woff2"
 SRC_SC = NM / "plex-sans-sc" / "fonts" / "complete" / "woff2" / "hinted"
 
-# 只用两个字重。层级靠尺寸、位置和字重，不靠颜色，也不靠第三个字重。
+# 正文和等宽字体保留两个字重，标题另外使用粗体。
 WEIGHTS = [("Regular", 400), ("Medium", 500)]
 
 # 拉丁侧固定保留：基本拉丁 + 补充 + 常用标点 + 数学记号（w = exp z 之类）
 LATIN_RANGES = (
     "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,"
-    "U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,"
+    "U+2000-206F,U+2074,U+2082-2083,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,"
     "U+2190-21FF,U+2260,U+2264,U+2265,U+25A0-25FF,U+FEFF,U+FFFD"
 )
 
@@ -102,7 +102,8 @@ def main() -> None:
     ]
 
     for family, src_dir, stem, unicodes, text in jobs:
-        for style, weight in WEIGHTS:
+        weights = WEIGHTS if src_dir == SRC_MONO else [*WEIGHTS, ("Bold", 700)]
+        for style, weight in weights:
             src = src_dir / f"{stem}-{style}.woff2"
             out_name = f"{stem}-{style}.subset.woff2"
             dest = OUT / out_name

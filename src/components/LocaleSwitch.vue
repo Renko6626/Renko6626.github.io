@@ -13,44 +13,32 @@ function choose(next: Locale) {
 <template>
   <div class="switch" role="group" :aria-label="t('locale.label')">
     <button
-      v-for="(code, i) in LOCALES"
+      v-for="code in LOCALES"
       :key="code"
       type="button"
       class="opt"
-      :class="{ on: locale === code, first: i === 0 }"
+      :class="{ on: locale === code }"
+      :lang="code"
+      :aria-label="t('locale.' + code)"
       :aria-pressed="locale === code"
       @click="choose(code)"
     >
-      {{ code.toUpperCase() }}
+      {{ code === 'zh' ? '中文' : 'EN' }}
     </button>
   </div>
 </template>
 
 <style scoped>
-.switch {
-  display: flex;
-  align-items: center;
-}
+.switch { display: flex; align-items: center; gap: 14px; white-space: nowrap; }
 .opt {
-  appearance: none;
-  background: none;
-  border: 0;
-  padding: var(--s-1) var(--s-2);
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  letter-spacing: var(--tracking-label);
+  padding: 8px 0;
+  font: 500 .91rem var(--font-body);
   color: var(--text-mute);
-  cursor: pointer;
-  transition: color 120ms linear;
 }
-.opt:hover {
-  color: var(--text);
-}
-.opt.on {
-  color: var(--text);
-}
-/* 两态之间一条发丝竖线，而不是给按钮画框 */
-.opt:not(.first) {
-  border-left: 1px solid var(--hairline);
+.opt.on { color: var(--text); }
+.opt:hover { color: var(--accent); }
+@media (max-width: 540px) {
+  .opt.on { display: none; }
+  .opt { color: var(--text); font-size: 14px; }
 }
 </style>
